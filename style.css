@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #0d0d0d;
+  color: #fff;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.page {
+  width: 100%;
+  padding: 22px 18px;
+}
+
+h1 {
+  margin: 4px 0 0;
+  color: #ffca28;
+  text-align: center;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 500;
+}
+
+.navigation {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: min(100%, 450px);
+  margin: 80px auto 0;
+  isolation: isolate;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  padding: 12px 15px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color .25s ease;
+  outline-offset: 5px;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #fff;
+}
+
+.blob {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  background: #00eaff;
+  transform: translateY(-50%);
+  clip-path: circle(20% at 50% 50%);
+  filter: blur(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: left .5s ease, opacity .5s ease, clip-path .5s ease;
+}
+
+.navigation:has(.nav-link:nth-child(1):hover) .blob,
+.navigation:has(.nav-link:nth-child(1):focus-visible) .blob {
+  left: 0;
+  opacity: 1;
+}
+
+.navigation:has(.nav-link:nth-child(2):hover) .blob,
+.navigation:has(.nav-link:nth-child(2):focus-visible) .blob {
+  left: 150px;
+  opacity: 1;
+}
+
+.navigation:has(.nav-link:nth-child(3):hover) .blob,
+.navigation:has(.nav-link:nth-child(3):focus-visible) .blob {
+  left: 300px;
+  opacity: 1;
+}
+
+.hint {
+  margin: 70px auto 0;
+  color: #777;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .navigation {
+    gap: 0;
+    margin-top: 65px;
+  }
+
+  .nav-link {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 5px;
+    font-size: clamp(15px, 4vw, 20px);
+  }
+
+  .blob {
+    width: 95px;
+    height: 95px;
+  }
+
+  .navigation:has(.nav-link:nth-child(2):hover) .blob,
+  .navigation:has(.nav-link:nth-child(2):focus-visible) .blob {
+    left: calc(50% - 47.5px);
+  }
+
+  .navigation:has(.nav-link:nth-child(3):hover) .blob,
+  .navigation:has(.nav-link:nth-child(3):focus-visible) .blob {
+    left: auto;
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .nav-link {
+    transition-duration: .01ms;
+  }
+}
